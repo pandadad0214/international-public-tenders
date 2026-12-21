@@ -10,13 +10,7 @@
       "description": "Official public procurement portals to query: uk_fts (UK Find a Tender), uk_contracts_finder (UK Contracts Finder), au_austender (Australia AusTender), ca_canadabuys (Canada CanadaBuys).",
       "editor": "stringList",
       "items": {
-        "type": "string",
-        "enum": [
-          "uk_fts",
-          "uk_contracts_finder",
-          "au_austender",
-          "ca_canadabuys"
-        ]
+        "type": "string"
       },
       "default": [
         "uk_fts",
