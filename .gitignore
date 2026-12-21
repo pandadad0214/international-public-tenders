@@ -1,0 +1,10 @@
+__pycache__/
+*.py[cod]
+*.egg-info/
+dist/
+build/
+.venv/
+apify_storage/
+storage/
+.pytest_cache/
+actor_id.txt

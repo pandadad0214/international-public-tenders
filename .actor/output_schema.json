@@ -1,0 +1,17 @@
+{
+  "actorOutputSchemaVersion": 1,
+  "title": "International Public Tenders output",
+  "properties": {
+    "dataset": {
+      "type": "string",
+      "title": "Normalized tenders dataset",
+      "template": "{{links.apiDefaultDatasetUrl}}/items"
+    },
+    "summary": {
+      "type": "string",
+      "title": "Run summary (JSON)",
+      "template": "{{links.apiDefaultKeyValueStoreUrl}}/records/SUMMARY",
+      "description": "sourcesQueried, countsBySource, totalReturned, sourceErrors, filters, and takeaway."
+    }
+  }
+}

@@ -1,0 +1,10 @@
+.git
+__pycache__
+*.pyc
+tests
+dist
+build
+*.egg-info
+apify_storage
+storage
+actor_id.txt

@@ -1,0 +1,12 @@
+{
+  "actorKeyValueStoreSchemaVersion": 1,
+  "title": "International Public Tenders files",
+  "description": "Run summary with per-source counts and error details.",
+  "collections": {
+    "summary": {
+      "title": "Run summary",
+      "key": "SUMMARY",
+      "description": "sourcesQueried, countsBySource, totalReturned, sourceErrors, and takeaway."
+    }
+  }
+}

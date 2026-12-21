@@ -1,0 +1,22 @@
+{
+  "actorSpecification": 1,
+  "name": "international-public-tenders",
+  "title": "International Public Tenders — UK, Australia & Canada (OCDS)",
+  "description": "Fetch, filter, and normalize official public government tenders and contract notices from UK Find a Tender, UK Contracts Finder, Australia AusTender, and Canada CanadaBuys into a unified OCDS-aligned schema. Zero API keys required.",
+  "version": "1.0",
+  "buildTag": "latest",
+  "meta": {
+    "templateId": "python-start"
+  },
+  "input": "./input_schema.json",
+  "storages": {
+    "dataset": "./dataset_schema.json",
+    "keyValueStore": "./key_value_store_schema.json"
+  },
+  "output": "./output_schema.json",
+  "dockerfile": "../Dockerfile",
+  "readme": "../README.md",
+  "minMemoryMbytes": 128,
+  "maxMemoryMbytes": 4096,
+  "defaultMemoryMbytes": 512
+}

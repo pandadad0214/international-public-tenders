@@ -1,0 +1,88 @@
+{
+  "title": "International Public Tenders input",
+  "description": "Search and normalize official government procurement notices from the UK, Australia, and Canada.",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "sources": {
+      "title": "Procurement sources",
+      "type": "array",
+      "description": "Official public procurement portals to query: uk_fts (UK Find a Tender), uk_contracts_finder (UK Contracts Finder), au_austender (Australia AusTender), ca_canadabuys (Canada CanadaBuys).",
+      "editor": "stringList",
+      "items": {
+        "type": "string",
+        "enum": [
+          "uk_fts",
+          "uk_contracts_finder",
+          "au_austender",
+          "ca_canadabuys"
+        ]
+      },
+      "default": [
+        "uk_fts",
+        "uk_contracts_finder",
+        "au_austender",
+        "ca_canadabuys"
+      ],
+      "prefill": [
+        "uk_fts",
+        "uk_contracts_finder",
+        "au_austender",
+        "ca_canadabuys"
+      ]
+    },
+    "keywords": {
+      "title": "Keywords",
+      "type": "array",
+      "description": "Optional keywords matched case-insensitively across title, description, buyerName, and categories (any keyword match includes the notice).",
+      "editor": "stringList",
+      "items": {
+        "type": "string"
+      },
+      "default": [],
+      "prefill": []
+    },
+    "daysBack": {
+      "title": "Days back",
+      "type": "integer",
+      "description": "Look back N days from today for published/updated notices (default: 7, max: 365).",
+      "default": 7,
+      "prefill": 7,
+      "minimum": 1,
+      "maximum": 365
+    },
+    "minValue": {
+      "title": "Minimum value",
+      "type": "number",
+      "description": "Optional minimum contract or tender value (in the notice's native currency). Notices without a disclosed value are excluded when set.",
+      "minimum": 0
+    },
+    "status": {
+      "title": "Status filter",
+      "type": "string",
+      "description": "Filter notices by normalized status: 'all', 'open' (active/open tenders), or 'awarded' (contract awards).",
+      "editor": "select",
+      "enum": [
+        "all",
+        "open",
+        "awarded"
+      ],
+      "enumTitles": [
+        "All notices",
+        "Open tenders only",
+        "Awarded contracts only"
+      ],
+      "default": "all",
+      "prefill": "all"
+    },
+    "maxItemsPerSource": {
+      "title": "Max items per source",
+      "type": "integer",
+      "description": "Maximum normalized notices to return per source (default: 50, max: 500).",
+      "default": 50,
+      "prefill": 50,
+      "minimum": 1,
+      "maximum": 500
+    }
+  }
+}

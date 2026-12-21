@@ -1,0 +1,163 @@
+{
+  "actorSpecification": 1,
+  "fields": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+      "source": {
+        "type": "string",
+        "description": "Portal key (uk_fts, uk_contracts_finder, au_austender, ca_canadabuys)."
+      },
+      "country": {
+        "type": "string",
+        "description": "ISO 3166-1 alpha-2 country code (GB, AU, CA)."
+      },
+      "ocid": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "Open Contracting ID when provided by the portal."
+      },
+      "noticeId": {
+        "type": "string",
+        "description": "Unique notice or contract reference ID from the source portal."
+      },
+      "title": {
+        "type": "string",
+        "description": "Tender or contract title."
+      },
+      "description": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "Notice description or scope summary."
+      },
+      "buyerName": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "Contracting authority or government agency name."
+      },
+      "status": {
+        "type": "string",
+        "description": "Normalized status (open, awarded, closed, cancelled, planning, unknown)."
+      },
+      "publishedDate": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "Publication or release timestamp (ISO-8601)."
+      },
+      "closingDate": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "Submission deadline or contract end date (ISO-8601)."
+      },
+      "valueAmount": {
+        "type": [
+          "number",
+          "null"
+        ],
+        "description": "Estimated tender value or awarded contract value."
+      },
+      "valueCurrency": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "3-letter currency code (GBP, AUD, CAD, etc.)."
+      },
+      "procurementMethod": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "Procurement method (open, selective, limited, direct, etc.)."
+      },
+      "categories": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        },
+        "description": "CPV, UNSPSC, GSIN, or procurement category labels."
+      },
+      "url": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "Direct link to the official notice on the government portal."
+      }
+    }
+  },
+  "views": {
+    "overview": {
+      "title": "Tenders Overview",
+      "transformation": {
+        "fields": [
+          "source",
+          "country",
+          "status",
+          "title",
+          "buyerName",
+          "valueAmount",
+          "valueCurrency",
+          "publishedDate",
+          "closingDate",
+          "url"
+        ]
+      },
+      "display": {
+        "component": "table",
+        "properties": {
+          "source": {
+            "label": "Source",
+            "format": "text"
+          },
+          "country": {
+            "label": "Country",
+            "format": "text"
+          },
+          "status": {
+            "label": "Status",
+            "format": "text"
+          },
+          "title": {
+            "label": "Title",
+            "format": "text"
+          },
+          "buyerName": {
+            "label": "Buyer",
+            "format": "text"
+          },
+          "valueAmount": {
+            "label": "Value",
+            "format": "number"
+          },
+          "valueCurrency": {
+            "label": "Currency",
+            "format": "text"
+          },
+          "publishedDate": {
+            "label": "Published",
+            "format": "text"
+          },
+          "closingDate": {
+            "label": "Closing",
+            "format": "text"
+          },
+          "url": {
+            "label": "URL",
+            "format": "link"
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,25 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "international-public-tenders"
+version = "1.0.0"
+description = "Search and normalize official public government tenders & contract awards from the UK, Australia, and Canada into unified OCDS records."
+readme = "README.md"
+requires-python = ">=3.10"
+license = "MIT"
+authors = [{name = "Panda Federation"}]
+dependencies = ["httpx>=0.27"]
+
+[project.optional-dependencies]
+apify = ["apify>=3.0.0,<5"]
+
+[project.scripts]
+intl-tenders = "international_public_tenders.cli:main"
+
+[tool.setuptools]
+packages = ["international_public_tenders"]
+
+[tool.setuptools.package-dir]
+international_public_tenders = "src"
