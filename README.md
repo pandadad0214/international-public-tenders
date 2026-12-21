@@ -2,33 +2,14 @@
 
 **Search, filter, and normalize official government tenders and contract awards from UK Find a Tender, UK Contracts Finder, Australia AusTender, and Canada CanadaBuys into one unified OCDS-aligned schema — zero API keys required.**
 
-- **Run on Apify Store:** [apify.com/pandadad0214/international-public-tenders](https://apify.com/pandadad0214/international-public-tenders) — **$0.001 per returned tender** ($1.00 / 1,000 tenders, plus $0.00005 Actor start; free first 5s; $0 charged on no-match queries)
-- **Download ready-to-use CLI package:** [GitHub Release v1.0.0](https://github.com/pandadad0214/international-public-tenders/releases/tag/v1.0.0)
+- **Download ready-to-use CLI package (works now, zero API keys):** [GitHub Release v1.0.0](https://github.com/pandadad0214/international-public-tenders/releases/tag/v1.0.0)
+- **Apify Store (queued for public release):** Deployed and live-tested on Apify as `pandadad0214/international-public-tenders` (**$0.001 per returned tender**, $1.00 / 1,000 tenders + $0.00005 Actor start; free first 5s; $0 charged on no-match queries) — flipping public automatically once the next monthly Apify Store publication slot opens.
 
 ---
 
 ## Install & Use
 
-### 1. Run on Apify (Cloud / API / Scheduled Monitoring)
-
-Open [International Public Tenders on Apify](https://apify.com/pandadad0214/international-public-tenders) and choose your portals, keywords, lookback window, minimum value, and status filter:
-
-```json
-{
-  "sources": ["uk_fts", "uk_contracts_finder", "au_austender", "ca_canadabuys"],
-  "keywords": ["cybersecurity", "cloud", "software"],
-  "daysBack": 7,
-  "minValue": 50000,
-  "status": "all",
-  "maxItemsPerSource": 50
-}
-```
-
-### 2. Use from AI Agents & MCP (Claude, Cursor, Copilot)
-
-Connect the Apify MCP server (`https://mcp.apify.com`) with `pandadad0214/international-public-tenders` to monitor cross-border government RFPs, bid opportunities, and contract awards directly from an agent workflow.
-
-### 3. One-Command Local CLI Install
+### 1. One-Command Local CLI Install (Available Now)
 
 Install the standalone CLI directly from [GitHub Release v1.0.0](https://github.com/pandadad0214/international-public-tenders/releases/tag/v1.0.0):
 
@@ -42,6 +23,25 @@ Fetch live tenders from the command line as JSON or CSV:
 intl-tenders --sources uk_fts,uk_contracts_finder,au_austender,ca_canadabuys --days-back 7 --max-items 20 --summary
 intl-tenders --sources uk_fts,ca_canadabuys --keywords "cloud,security" --status open --format csv -o tenders.csv
 ```
+
+### 2. Run on Apify (Cloud / API / Scheduled Monitoring)
+
+Once the public Apify Store slot opens (currently queued under Apify's monthly publication cap), run `pandadad0214/international-public-tenders` with your portals, keywords, lookback window, minimum value, and status filter:
+
+```json
+{
+  "sources": ["uk_fts", "uk_contracts_finder", "au_austender", "ca_canadabuys"],
+  "keywords": ["cybersecurity", "cloud", "software"],
+  "daysBack": 7,
+  "minValue": 50000,
+  "status": "all",
+  "maxItemsPerSource": 50
+}
+```
+
+### 3. Use from AI Agents & MCP (Claude, Cursor, Copilot)
+
+Connect the Apify MCP server (`https://mcp.apify.com`) with `pandadad0214/international-public-tenders` to monitor cross-border government RFPs, bid opportunities, and contract awards directly from an agent workflow.
 
 ---
 
