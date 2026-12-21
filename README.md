@@ -3,6 +3,7 @@
 **Search, filter, and normalize official government tenders and contract awards from UK Find a Tender, UK Contracts Finder, Australia AusTender, and Canada CanadaBuys into one unified OCDS-aligned schema — zero API keys required.**
 
 - **Download ready-to-use CLI package (works now, zero API keys):** [GitHub Release v1.0.0](https://github.com/pandadad0214/international-public-tenders/releases/tag/v1.0.0)
+- **Try it free in your browser (no signup):** [International Public Tenders Explorer](https://pandafederation.com/tools/intl-public-tenders/)
 - **Apify Store (queued for public release):** Deployed and live-tested on Apify as `pandadad0214/international-public-tenders` (**$0.001 per returned tender**, $1.00 / 1,000 tenders + $0.00005 Actor start; free first 5s; $0 charged on no-match queries) — flipping public automatically once the next monthly Apify Store publication slot opens.
 
 ---
