@@ -37,16 +37,22 @@ async def main() -> None:
             if unknown:
                 Actor.log.warning(f"Ignoring unknown source key(s): {unknown}. Valid sources: {list(VALID_SOURCES)}")
             if not sources:
-                raise ValueError(f"No valid sources specified. Valid options: {list(VALID_SOURCES)}")
+                await Actor.fail(status_message=f"No valid sources specified. Valid options: {list(VALID_SOURCES)}. Nothing was charged.")
+                return
 
         keywords = [str(k).strip() for k in (inp.get("keywords") or []) if k and str(k).strip()]
-        days_back = max(1, min(365, int(inp.get("daysBack") or 7)))
-        min_value_raw = inp.get("minValue")
-        min_value = float(min_value_raw) if min_value_raw is not None and str(min_value_raw).strip() != "" else None
+        try:
+            days_back = max(1, min(365, int(inp.get("daysBack") or 7)))
+            min_value_raw = inp.get("minValue")
+            min_value = float(min_value_raw) if min_value_raw is not None and str(min_value_raw).strip() != "" else None
+            max_items_per_source = max(1, min(500, int(inp.get("maxItemsPerSource") or 50)))
+        except (ValueError, TypeError) as exc:
+            await Actor.fail(status_message=f"Invalid numeric input: {exc}. Nothing was charged.")
+            return
         status_filter = str(inp.get("status") or "all").strip().lower()
         if status_filter not in VALID_STATUS_FILTERS:
-            raise ValueError(f"Invalid status filter {status_filter!r}. Must be one of {list(VALID_STATUS_FILTERS)}.")
-        max_items_per_source = max(1, min(500, int(inp.get("maxItemsPerSource") or 50)))
+            await Actor.fail(status_message=f"Invalid status filter {status_filter!r}. Must be one of {list(VALID_STATUS_FILTERS)}. Nothing was charged.")
+            return
 
         Actor.log.info(
             f"Querying {len(sources)} source(s) {sources} | daysBack={days_back} | "
