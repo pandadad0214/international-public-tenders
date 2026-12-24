@@ -82,7 +82,20 @@ async def main() -> None:
         pushed = 0
         batch_size = 100
         for i in range(0, len(all_items), batch_size):
-            batch = all_items[i : i + batch_size]
+            raw_batch = all_items[i : i + batch_size]
+            batch = [
+                {
+                    **row,
+                    "agentSummary": row.get("agentSummary")
+                    or (
+                        f"{row.get('title') or 'Tender'} ({row.get('country') or row.get('source') or 'intl'})"
+                        + (f" — {row.get('buyer')}" if row.get('buyer') else "")
+                        + (f"; status={row.get('status')}" if row.get('status') else "")
+                        + (f"; deadline={row.get('deadlineDate')}" if row.get('deadlineDate') else "")
+                    ),
+                }
+                for row in raw_batch
+            ]
             charge_res = await Actor.push_data(batch, charged_event_name=EVENT_NAME)
             if charge_res is not None and getattr(charge_res, "event_charge_limit_reached", False):
                 charged = getattr(charge_res, "charged_count", len(batch))
