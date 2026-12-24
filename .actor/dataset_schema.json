@@ -93,6 +93,11 @@
           "null"
         ],
         "description": "Direct link to the official notice on the government portal."
+      },
+      "agentSummary": {
+        "type": "string",
+        "title": "Agent Summary",
+        "description": "Concise one-line summary of this record for AI agents and quick human review."
       }
     }
   },
